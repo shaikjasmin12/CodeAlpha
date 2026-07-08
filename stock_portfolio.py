@@ -1,43 +1,25 @@
-# Task 2: Stock Portfolio Tracker - CodeAlpha
+#import os
+import shutil
+from datetime import datetime
 
-# Stock Portfolio Tracker - Simple Version
-print("=== STOCK PORTFOLIO TRACKER ===")
+source_folder = r"C:\Users\Jasmin\Desktop\Test_Images"
+destination_folder = r"C:\Users\Jasmin\Desktop\Moved_Images"
+log_file = "task3_log.txt"
 
-stock_prices = {
-    "AAPL": 180,
-    "TSLA": 250,
-    "GOOGL": 140,
-    "MSFT": 330,
-    "AMZN": 145
-}
+def log(msg):
+    with open(log_file, "a") as f:
+        f.write(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}\n")
 
-print("Available stocks:", ", ".join(stock_prices.keys()))
-print("Type 'done' when finished\n")
+if not os.path.exists(destination_folder):
+    os.makedirs(destination_folder)
 
-portfolio = {}
-total = 0
+count = 0
+for file in os.listdir(source_folder):
+    if file.lower().endswith(".jpg"):
+        shutil.move(os.path.join(source_folder, file), os.path.join(destination_folder, file))
+        log(f"Moved: {file}")
+        count += 1
+        print(f"Moved: {file}")
 
-while True:
-    stock = input("Enter stock symbol: ").upper()
-
-    if stock == 'DONE':
-        break
-
-    if stock not in stock_prices:
-        print("Stock not available. Try again.")
-        continue
-
-    qty = int(input(f"Enter quantity for {stock}: "))
-
-    if stock in portfolio:
-        portfolio[stock] += qty
-    else:
-        portfolio[stock] = qty
-
-print("\n=== YOUR PORTFOLIO ===")
-for stock, qty in portfolio.items():
-    value = stock_prices[stock] * qty
-    total += value
-    print(f"{stock}: {qty} shares x ${stock_prices[stock]} = ${value}")
-
-print(f"\nTotal Investment = ${total}")
+print(f"Done! {count} files moved")
+log(f"Total moved: {count}"
